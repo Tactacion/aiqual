@@ -1,0 +1,51 @@
+respondent_id,age_group,gender,income,education,region,topic_interest,satisfaction_score,open_response
+1,65+,Female,$50k-$75k,High School,Urban,healthcare,3,"Healthcare should be a right, not a privilege."
+2,55-64,Male,$100k+,Master's,Suburban,technology,1,"Social media has been terrible for society, especially for young people."
+3,18-24,Male,$50k-$75k,Master's,Rural,technology,6,Remote work technology has been a game changer for my quality of life.
+4,25-34,Non-binary,<$25k,Master's,Suburban,technology,4,I'm concerned about data privacy with all these new apps.
+5,55-64,Non-binary,$75k-$100k,High School,Urban,climate,6,I'm very concerned about climate change and think we need aggressive action now.
+6,55-64,Female,$25k-$50k,PhD,Urban,climate,9,Climate change is real but the economic costs of fixing it are too high.
+7,55-64,Female,$75k-$100k,Master's,Suburban,healthcare,4,"Healthcare should be a right, not a privilege."
+8,18-24,Male,$75k-$100k,High School,Rural,climate,6,I worry about the world my children will inherit.
+9,25-34,Non-binary,$75k-$100k,PhD,Rural,technology,3,AI is exciting but I worry about job displacement.
+10,55-64,Male,$25k-$50k,High School,Urban,technology,10,I think we need stronger regulation of big tech companies.
+11,55-64,Male,$75k-$100k,PhD,Rural,technology,3,I love new technology and adopt it as soon as possible.
+12,18-24,Female,$75k-$100k,High School,Urban,healthcare,8,I can't afford my prescriptions even with insurance.
+13,65+,Male,$100k+,PhD,Rural,technology,3,I think we need stronger regulation of big tech companies.
+14,35-44,Male,$25k-$50k,PhD,Suburban,climate,1,Climate change is real but the economic costs of fixing it are too high.
+15,18-24,Male,$100k+,PhD,Urban,technology,8,I love new technology and adopt it as soon as possible.
+16,55-64,Female,$75k-$100k,Some College,Suburban,climate,9,I recycle and try to reduce my footprint but I'm not sure individual action matters.
+17,45-54,Non-binary,$25k-$50k,High School,Rural,technology,10,I'm concerned about data privacy with all these new apps.
+18,35-44,Female,$75k-$100k,High School,Suburban,technology,3,"Social media has been terrible for society, especially for young people."
+19,45-54,Non-binary,$50k-$75k,Some College,Suburban,climate,8,I think technology will solve this problem without major lifestyle changes.
+20,25-34,Female,$25k-$50k,PhD,Rural,climate,3,I recycle and try to reduce my footprint but I'm not sure individual action matters.
+21,35-44,Male,<$25k,Master's,Rural,climate,6,I'm very concerned about climate change and think we need aggressive action now.
+22,25-34,Female,$100k+,Some College,Rural,climate,3,I think technology will solve this problem without major lifestyle changes.
+23,45-54,Female,$50k-$75k,High School,Rural,healthcare,5,Preventive care is underfunded compared to treatment.
+24,65+,Non-binary,<$25k,PhD,Rural,technology,2,I love new technology and adopt it as soon as possible.
+25,45-54,Non-binary,$25k-$50k,Master's,Urban,climate,3,We should focus on practical solutions like nuclear energy.
+26,18-24,Non-binary,$25k-$50k,PhD,Rural,technology,8,I love new technology and adopt it as soon as possible.
+27,25-34,Male,<$25k,Master's,Suburban,healthcare,5,Preventive care is underfunded compared to treatment.
+28,35-44,Non-binary,$75k-$100k,High School,Rural,technology,5,I'm concerned about data privacy with all these new apps.
+29,25-34,Non-binary,$25k-$50k,Some College,Urban,climate,3,My community is already seeing the effects of extreme weather.
+30,18-24,Male,$50k-$75k,Master's,Rural,climate,6,I worry about the world my children will inherit.
+31,55-64,Non-binary,$25k-$50k,Some College,Rural,healthcare,9,"Healthcare should be a right, not a privilege."
+32,55-64,Female,$25k-$50k,PhD,Suburban,healthcare,3,Mental health services need to be more accessible.
+33,35-44,Male,$100k+,Master's,Urban,healthcare,5,Mental health services need to be more accessible.
+34,55-64,Female,$75k-$100k,Some College,Urban,technology,9,I'm concerned about data privacy with all these new apps.
+35,45-54,Non-binary,$25k-$50k,High School,Rural,technology,2,Remote work technology has been a game changer for my quality of life.
+36,65+,Non-binary,$100k+,Bachelor's,Rural,technology,4,AI tools help me be more productive at work every day.
+37,25-34,Male,$75k-$100k,Some College,Rural,climate,10,My community is already seeing the effects of extreme weather.
+38,45-54,Male,<$25k,PhD,Urban,healthcare,10,I think market competition would lower healthcare costs.
+39,45-54,Male,$75k-$100k,PhD,Urban,technology,3,I'm concerned about data privacy with all these new apps.
+40,65+,Female,$75k-$100k,Some College,Suburban,technology,6,Remote work technology has been a game changer for my quality of life.
+41,65+,Male,$50k-$75k,PhD,Rural,technology,1,I love new technology and adopt it as soon as possible.
+42,55-64,Male,$75k-$100k,High School,Rural,technology,6,AI tools help me be more productive at work every day.
+43,18-24,Male,$75k-$100k,Bachelor's,Urban,healthcare,6,I can't afford my prescriptions even with insurance.
+44,18-24,Non-binary,$50k-$75k,Some College,Suburban,technology,4,AI is exciting but I worry about job displacement.
+45,25-34,Male,$25k-$50k,Master's,Urban,technology,2,Remote work technology has been a game changer for my quality of life.
+46,35-44,Female,$50k-$75k,Bachelor's,Urban,healthcare,1,I think market competition would lower healthcare costs.
+47,45-54,Female,<$25k,PhD,Suburban,climate,10,I think technology will solve this problem without major lifestyle changes.
+48,35-44,Female,$75k-$100k,Master's,Suburban,healthcare,8,I can't afford my prescriptions even with insurance.
+49,65+,Female,$50k-$75k,Some College,Suburban,technology,1,AI is exciting but I worry about job displacement.
+50,18-24,Non-binary,$50k-$75k,High School,Suburban,climate,4,Climate change is real but the economic costs of fixing it are too high.

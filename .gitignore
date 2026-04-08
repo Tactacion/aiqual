@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Node
+node_modules/
+dist/
+.cache/
+
+# Logs
+*.log
+logs/
+backend/logs/
+
+# Runtime data
+data/uploads/
+data/simulations/
+
+# Claude local settings
+.claude/settings.local.json
+.claude-flow/sessions/
+.claude-flow/logs/
+.claude-flow/metrics/
+.claude-flow/data/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
