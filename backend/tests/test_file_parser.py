@@ -86,8 +86,6 @@ def test_chinese_full_stop_is_a_boundary(file_parser):
     assert chunks[0] == "甲" * 40 + "。"
 
 
-@pytest.mark.xfail(strict=True, reason="BUG: with overlap >= chunk_size and no sentence break, "
-                   "`start = end - overlap` never advances, so the loop never ends")
 def test_overlap_not_smaller_than_chunk_size_terminates(file_parser):
     """Run in a subprocess with a timeout so the hang cannot stall the suite."""
     code = textwrap.dedent(f"""
