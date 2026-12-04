@@ -244,6 +244,12 @@ class ZepEntityReader:
         
         # 构建节点UUID到节点数据的映射
         node_map = {n["uuid"]: n for n in all_nodes}
+        # opt: index edges by endpoint uuid once - was a scan of every edge per entity (O(N*E) -> O(N+E))
+        edges_by_node = {}
+        for edge in all_edges:
+            edges_by_node.setdefault(edge["source_node_uuid"], []).append(edge)
+            if edge["target_node_uuid"] != edge["source_node_uuid"]:
+                edges_by_node.setdefault(edge["target_node_uuid"], []).append(edge)
         
         # 筛选符合条件的实体
         filtered_entities = []
@@ -284,7 +290,7 @@ class ZepEntityReader:
                 related_edges = []
                 related_node_uuids = set()
                 
-                for edge in all_edges:
+                for edge in edges_by_node.get(node["uuid"], []):
                     if edge["source_node_uuid"] == node["uuid"]:
                         related_edges.append({
                             "direction": "outgoing",
