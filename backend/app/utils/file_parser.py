@@ -183,7 +183,7 @@ def split_text_into_chunks(
             chunks.append(chunk)
         
         # 下一个块从重叠位置开始
-        start = end - overlap if end < len(text) else len(text)
+        start = max(end - overlap, start + 1) if end < len(text) else len(text)
     
     return chunks
 
