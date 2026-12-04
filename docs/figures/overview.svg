@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Overview: the React UI sends every API call to the Flask backend. The backend's three blueprints call the Moonshot LLM API and Zep Cloud, spawn an OASIS simulation script and keep all state as files on disk.">
+  <title>AIqual overview</title>
+  <desc>Documents and a requirement go in through the React UI. The Flask backend (graph build, simulation and report agent blueprints) calls the Moonshot API and Zep Cloud, spawns an OASIS script that is not in backend/, and reads and writes files on disk.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="499" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- group panel: the Flask process and its three blueprints -->
+  <rect x="484" y="40" width="180" height="292" rx="10" fill="#f9f9f7" stroke="#e1e0d9"/>
+  <text x="500" y="60" font-size="12" fill="#898781">Flask backend, port 5001</text>
+
+  <!-- neutral: what the user brings -->
+  <rect x="36" y="116" width="140" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="106" y="144" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Documents</text>
+  <text x="106" y="163" text-anchor="middle" font-size="12" fill="#52514e">and a requirement</text>
+
+  <!-- core: React UI -->
+  <rect x="260" y="116" width="140" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="330" y="144" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">React UI</text>
+  <text x="330" y="163" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">frontend/src</text>
+
+  <!-- core: the three blueprints, top to bottom in pipeline order -->
+  <rect x="504" y="72" width="140" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="574" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Graph build</text>
+  <text x="574" y="119" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">/api/graph</text>
+
+  <rect x="504" y="160" width="140" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="574" y="188" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Simulation</text>
+  <text x="574" y="207" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">/api/simulation</text>
+
+  <rect x="504" y="248" width="140" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="574" y="276" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Report agent</text>
+  <text x="574" y="295" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">/api/report</text>
+
+  <!-- external: services the backend calls -->
+  <rect x="744" y="116" width="140" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="814" y="144" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Moonshot API</text>
+  <text x="814" y="163" text-anchor="middle" font-size="12" fill="#52514e">LLM, OpenAI SDK</text>
+
+  <rect x="744" y="204" width="140" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="814" y="232" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Zep Cloud</text>
+  <text x="814" y="251" text-anchor="middle" font-size="12" fill="#52514e">knowledge graph</text>
+
+  <!-- state: everything the backend keeps -->
+  <rect x="504" y="392" width="140" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="574" y="420" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Files on disk</text>
+  <text x="574" y="439" text-anchor="middle" font-size="12" fill="#52514e">JSON, CSV, MD</text>
+
+  <!-- external: the simulation process -->
+  <rect x="744" y="392" width="140" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="814" y="420" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">OASIS script</text>
+  <text x="814" y="439" text-anchor="middle" font-size="12" fill="#52514e">not in backend/</text>
+
+  <!-- user <-> UI -->
+  <line x1="176" y1="137" x2="260" y2="137" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="218" y="127" text-anchor="middle" font-size="12" fill="#52514e">uploads</text>
+  <line x1="260" y1="159" x2="176" y2="159" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="218" y="176" text-anchor="middle" font-size="12" fill="#52514e">report</text>
+
+  <!-- UI <-> backend -->
+  <line x1="400" y1="137" x2="484" y2="137" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="442" y="127" text-anchor="middle" font-size="12" fill="#52514e">/api/*</text>
+  <line x1="484" y1="159" x2="400" y2="159" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="442" y="176" text-anchor="middle" font-size="12" fill="#52514e">JSON</text>
+
+  <!-- backend <-> Moonshot -->
+  <line x1="664" y1="137" x2="744" y2="137" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="704" y="127" text-anchor="middle" font-size="12" fill="#52514e">prompts</text>
+  <line x1="744" y1="159" x2="664" y2="159" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="704" y="176" text-anchor="middle" font-size="12" fill="#52514e">replies</text>
+
+  <!-- backend <-> Zep -->
+  <line x1="664" y1="225" x2="744" y2="225" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="704" y="215" text-anchor="middle" font-size="12" fill="#52514e">episodes</text>
+  <line x1="744" y1="247" x2="664" y2="247" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="704" y="264" text-anchor="middle" font-size="12" fill="#52514e">graph data</text>
+
+  <!-- backend -> files -->
+  <line x1="544" y1="332" x2="544" y2="392" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="536" y="366" text-anchor="end" font-size="12" fill="#52514e">reads, writes</text>
+
+  <!-- backend -> simulation script -->
+  <polyline points="624,332 624,362 814,362 814,392" fill="none" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="719" y="354" text-anchor="middle" font-size="12" fill="#52514e">spawns</text>
+
+  <!-- script -> files -->
+  <line x1="744" y1="424" x2="644" y2="424" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="694" y="414" text-anchor="middle" font-size="12" fill="#52514e">action logs</text>
+
+  <!-- legend: the three box kinds repeat -->
+  <rect x="36" y="452" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="58" y="464" font-size="12" fill="#52514e">core logic</text>
+  <rect x="142" y="452" width="14" height="14" rx="3" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="164" y="464" font-size="12" fill="#52514e">state</text>
+  <rect x="220" y="452" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="242" y="464" font-size="12" fill="#52514e">external service</text>
+</svg>
