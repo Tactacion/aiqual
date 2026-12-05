@@ -20,6 +20,7 @@ from queue import Queue
 
 from ..config import Config
 from ..utils.logger import get_logger
+from ..utils.jsonl_cursor import iter_complete_records
 from .zep_graph_memory_updater import ZepGraphMemoryManager
 from .simulation_ipc import SimulationIPCClient, CommandType, IPCResponse
 
@@ -602,85 +603,85 @@ class SimulationRunner:
             graph_updater = ZepGraphMemoryManager.get_updater(state.simulation_id)
         
         try:
-            with open(log_path, 'r', encoding='utf-8') as f:
-                f.seek(position)
-                for line in f:
-                    line = line.strip()
-                    if line:
-                        try:
-                            action_data = json.loads(line)
-                            
-                            # 处理事件类型的条目
-                            if "event_type" in action_data:
-                                event_type = action_data.get("event_type")
-                                
-                                # 检测 simulation_end 事件，标记平台已完成
-                                if event_type == "simulation_end":
-                                    if platform == "twitter":
-                                        state.twitter_completed = True
-                                        state.twitter_running = False
-                                        logger.info(f"Twitter 模拟已完成: {state.simulation_id}, total_rounds={action_data.get('total_rounds')}, total_actions={action_data.get('total_actions')}")
-                                    elif platform == "reddit":
-                                        state.reddit_completed = True
-                                        state.reddit_running = False
-                                        logger.info(f"Reddit 模拟已完成: {state.simulation_id}, total_rounds={action_data.get('total_rounds')}, total_actions={action_data.get('total_actions')}")
-                                    
-                                    # 检查是否所有启用的平台都已完成
-                                    # 如果只运行了一个平台，只检查那个平台
-                                    # 如果运行了两个平台，需要两个都完成
-                                    all_completed = cls._check_all_platforms_completed(state)
-                                    if all_completed:
-                                        state.runner_status = RunnerStatus.COMPLETED
-                                        state.completed_at = datetime.now().isoformat()
-                                        logger.info(f"所有平台模拟已完成: {state.simulation_id}")
-                                
-                                # 更新轮次信息（从 round_end 事件）
-                                elif event_type == "round_end":
-                                    round_num = action_data.get("round", 0)
-                                    simulated_hours = action_data.get("simulated_hours", 0)
-                                    
-                                    # 更新各平台独立的轮次和时间
-                                    if platform == "twitter":
-                                        if round_num > state.twitter_current_round:
-                                            state.twitter_current_round = round_num
-                                        state.twitter_simulated_hours = simulated_hours
-                                    elif platform == "reddit":
-                                        if round_num > state.reddit_current_round:
-                                            state.reddit_current_round = round_num
-                                        state.reddit_simulated_hours = simulated_hours
-                                    
-                                    # 总体轮次取两个平台的最大值
-                                    if round_num > state.current_round:
-                                        state.current_round = round_num
-                                    # 总体时间取两个平台的最大值
-                                    state.simulated_hours = max(state.twitter_simulated_hours, state.reddit_simulated_hours)
-                                
-                                continue
-                            
-                            action = AgentAction(
-                                round_num=action_data.get("round", 0),
-                                timestamp=action_data.get("timestamp", datetime.now().isoformat()),
-                                platform=platform,
-                                agent_id=action_data.get("agent_id", 0),
-                                agent_name=action_data.get("agent_name", ""),
-                                action_type=action_data.get("action_type", ""),
-                                action_args=action_data.get("action_args", {}),
-                                result=action_data.get("result"),
-                                success=action_data.get("success", True),
-                            )
-                            state.add_action(action)
-                            
-                            # 更新轮次
-                            if action.round_num and action.round_num > state.current_round:
-                                state.current_round = action.round_num
-                            
-                            # 如果启用了图谱记忆更新，将活动发送到Zep
-                            if graph_updater:
-                                graph_updater.add_activity_from_dict(action_data, platform)
-                            
-                        except json.JSONDecodeError:
-                            pass
-                return f.tell()
+            for next_position, action_data in iter_complete_records(log_path, position):
+                if action_data is None:
+                    logger.warning("Ignoring malformed complete %s log record ending at byte %s", platform, next_position)
+                    position = next_position
+                    continue
+                # 处理事件类型的条目
+                if "event_type" in action_data:
+                    event_type = action_data.get("event_type")
+
+                    # 检测 simulation_end 事件，标记平台已完成
+                    if event_type == "simulation_end":
+                        if platform == "twitter":
+                            state.twitter_completed = True
+                            state.twitter_running = False
+                            logger.info(f"Twitter 模拟已完成: {state.simulation_id}, total_rounds={action_data.get('total_rounds')}, total_actions={action_data.get('total_actions')}")
+                        elif platform == "reddit":
+                            state.reddit_completed = True
+                            state.reddit_running = False
+                            logger.info(f"Reddit 模拟已完成: {state.simulation_id}, total_rounds={action_data.get('total_rounds')}, total_actions={action_data.get('total_actions')}")
+
+                        # 检查是否所有启用的平台都已完成
+                        # 如果只运行了一个平台，只检查那个平台
+                        # 如果运行了两个平台，需要两个都完成
+                        all_completed = cls._check_all_platforms_completed(state)
+                        if all_completed:
+                            state.runner_status = RunnerStatus.COMPLETED
+                            state.completed_at = datetime.now().isoformat()
+                            logger.info(f"所有平台模拟已完成: {state.simulation_id}")
+
+                    # 更新轮次信息（从 round_end 事件）
+                    elif event_type == "round_end":
+                        round_num = action_data.get("round", 0)
+                        simulated_hours = action_data.get("simulated_hours", 0)
+
+                        # 更新各平台独立的轮次和时间
+                        if platform == "twitter":
+                            if round_num > state.twitter_current_round:
+                                state.twitter_current_round = round_num
+                            state.twitter_simulated_hours = simulated_hours
+                        elif platform == "reddit":
+                            if round_num > state.reddit_current_round:
+                                state.reddit_current_round = round_num
+                            state.reddit_simulated_hours = simulated_hours
+
+                        # 总体轮次取两个平台的最大值
+                        if round_num > state.current_round:
+                            state.current_round = round_num
+                        # 总体时间取两个平台的最大值
+                        state.simulated_hours = max(state.twitter_simulated_hours, state.reddit_simulated_hours)
+
+                    position = next_position
+                    continue
+
+                action = AgentAction(
+                    round_num=action_data.get("round", 0),
+                    timestamp=action_data.get("timestamp", datetime.now().isoformat()),
+                    platform=platform,
+                    agent_id=action_data.get("agent_id", 0),
+                    agent_name=action_data.get("agent_name", ""),
+                    action_type=action_data.get("action_type", ""),
+                    action_args=action_data.get("action_args", {}),
+                    result=action_data.get("result"),
+                    success=action_data.get("success", True),
+                )
+                state.add_action(action)
+
+                # 更新轮次
+                if action.round_num and action.round_num > state.current_round:
+                    state.current_round = action.round_num
+
+                # 如果启用了图谱记忆更新，将活动发送到Zep
+                position = next_position
+                if graph_updater:
+                    try:
+                        graph_updater.add_activity_from_dict(action_data, platform)
+                    except Exception as exc:
+                        logger.warning("Graph update failed for %s at byte %s: %s", platform, position, type(exc).__name__)
+
+            return position
         except Exception as e:
             logger.warning(f"读取动作日志失败: {log_path}, error={e}")
             return position
@@ -931,7 +932,7 @@ class SimulationRunner:
             ))
         
         # 如果分平台文件不存在，尝试读取旧的单一文件格式
-        if not actions:
+        if not (os.path.exists(twitter_actions_log) or os.path.exists(reddit_actions_log)):
             actions_log = os.path.join(sim_dir, "actions.jsonl")
             actions = cls._read_actions_from_file(
                 actions_log,
